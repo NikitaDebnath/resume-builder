@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="flex:1">
+        <h1>Interactive Resume Builder</h1>
+        <div class="sub">Fill the form — preview updates live. Add multiple education & experience rows.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="downloadPdf" class="btn">Download PDF</button>
+        <button id="clearBtn" class="btn alt">Clear</button>
+      </div>
+    </header>
+
+    <!-- Form -->
+    <section class="panel" id="formPanel">
+      <div class="small">Progress</div>
+      <div class="progress" aria-hidden><i id="progressBar"></i></div>
+
+      <form id="resumeForm" onsubmit="return false;">
+        <div class="row">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your full name" />
+        </div>
+        <div class="row">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="row">
+          <label for="phone">Phone</label>
+          <input id="phone" type="text" placeholder="+91 98765 43210" />
+        </div>
+        <div class="row">
+          <label for="summary">Profile</label>
+          <textarea id="summary" placeholder="A short professional summary..."></textarea>
+        </div>
+
+        <div class="row">
+          <label>Skills</label>
+          <div style="flex:1">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <button type="button" class="btn alt" data-skill="JavaScript">JavaScript</button>
+              <button type="button" class="btn alt" data-skill="HTML">HTML</button>
+              <button type="button" class="btn alt" data-skill="CSS">CSS</button>
+              <button type="button" class="btn alt" data-skill="React">React</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <input id="skillInput" type="text" placeholder="Add skill and press Enter" />
+              <button id="addSkillBtn" type="button" class="btn">Add</button>
+            </div>
+            <div id="skillsContainer" class="small" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="small">Education</div>
+            <div><button id="addEdu" type="button" class="btn alt">+ Add</button></div>
+          </div>
+          <div id="educationList" class="list"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="small">Experience</div>
+            <div><button id="addExp" type="button" class="btn alt">+ Add</button></div>
+          </div>
+          <div id="experienceList" class="list"></div>
+        </div>
+
+        <div class="controls">
+          <button id="previewBtn" class="btn">Refresh Preview</button>
+          <button id="resetBtn" type="button" class="btn alt">Reset Fields</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Preview -->
+    <aside class="panel preview-wrap">
+      <div id="preview" class="resume fade-in">
+        <div class="header-row">
+          <div>
+            <div id="p_name" class="name">Your Name</div>
+            <div id="p_summary" class="small">Profile summary will appear here. Add a short, punchy line about yourself.</div>
+          </div>
+          <div class="contact">
+            <div id="p_email">you@example.com</div>
+            <div id="p_phone">+91 98765 43210</div>
+          </div>
+        </div>
+
+        <div id="skillsSection" class="section">
+          <h3>Skills</h3>
+          <div id="p_skills"></div>
+        </div>
+
+        <div id="eduSection" class="section">
+          <h3>Education</h3>
+          <div id="p_education"></div>
+        </div>
+
+        <div id="expSection" class="section">
+          <h3>Experience</h3>
+          <div id="p_experience"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- html2pdf for download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
